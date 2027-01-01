@@ -10,7 +10,6 @@ from mopidy_orfradio.library import InvalidORFUriError
 from mopidy_orfradio.types import ORFArchiveItemUri, ORFLiveUri, ORFUri
 
 if TYPE_CHECKING:
-    from mopidy.audio import AudioProxy
     from mopidy.types import Uri
 
     from mopidy_orfradio.backend import ORFBackend
@@ -24,11 +23,10 @@ class ORFPlaybackProvider(backend.PlaybackProvider):
 
     def __init__(
         self,
-        audio: AudioProxy,
         backend: ORFBackend,
         client: ORFClient | None = None,
     ) -> None:
-        super().__init__(audio, backend)
+        super().__init__(backend=backend)
         self.client = client or ORFClient(backend=self.backend)
 
     @override

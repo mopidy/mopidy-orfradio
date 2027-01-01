@@ -18,7 +18,7 @@ class ORFLibraryUriTest(unittest.TestCase):
         ).uri
         client_mock = Mock()
         client_mock.get_item_url = Mock(return_value="result_uri")
-        playback = ORFPlaybackProvider(None, None, client=client_mock)
+        playback = ORFPlaybackProvider(None, client=client_mock)
 
         result = playback.translate_uri(library_uri)
 
@@ -29,24 +29,21 @@ class ORFLibraryUriTest(unittest.TestCase):
 
         client_mock = Mock()
         client_mock.get_live_url = Mock(return_value="result_uri")
-        playback = ORFPlaybackProvider(None, None, client=client_mock)
+        playback = ORFPlaybackProvider(None, client=client_mock)
 
         result = playback.translate_uri(library_uri)
 
         assert result == "result_uri"
 
     def test_playback_invalid_url(self):
-        audio_mock = Mock()
-        audio_mock.set_uri = Mock()
-
-        playback = ORFPlaybackProvider(audio_mock, None, client=None)
+        playback = ORFPlaybackProvider(None, client=None)
         result = playback.translate_uri(Uri("invalid"))
 
         assert result is None
 
     def test_playback_unplayable_url(self):
         library_uri = ORFStationUri(station="oe1").uri
-        playback = ORFPlaybackProvider(None, None, client=None)
+        playback = ORFPlaybackProvider(None, client=None)
 
         result = playback.translate_uri(library_uri)
 
