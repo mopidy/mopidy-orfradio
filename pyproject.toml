@@ -15,7 +15,7 @@ classifiers = [
 dynamic = ["version"]
 dependencies = [
     "beaker >= 1.13",
-    "mopidy >= 4.0.0",
+    "mopidy >= 4.1.0",
     "pykka >= 4.1",
     "python-dateutil >= 2.9",
 ]
